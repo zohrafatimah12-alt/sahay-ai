@@ -1,0 +1,60 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{margin:0;background:#FFF8EE;color:#3B2416;font:15px system-ui}
+#bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px}
+button{font:700 16px system-ui;min-width:44px;min-height:44px;border-radius:10px;border:2px solid #B8481F;background:#FFF8EE;color:#3B2416;cursor:pointer}
+button:hover{background:#F3E6D6}button:focus-visible,#map:focus-visible{outline:3px solid #3B2416;outline-offset:2px}
+#map{display:block;width:100%;height:400px;background:#FBF1E3;border-top:1px solid #D9C3AA;cursor:grab;touch-action:none}
+#map.drag{cursor:grabbing}
+.room{fill:#FFFFFF;stroke:#B8481F;stroke-width:2;cursor:pointer}.room:hover{fill:#FDEBD9}
+.room.sel{stroke:#3B2416;stroke-width:4;stroke-dasharray:10 5}
+.room.flag{stroke:#9A5B00;stroke-width:3;stroke-dasharray:3 4}.flagt{fill:#9A5B00;font-size:12px}
+.lbl{fill:#3B2416;font:600 15px system-ui;pointer-events:none}
+.risk{cursor:pointer}.risk circle{fill:#FFF1D6;stroke:#9A5B00;stroke-width:3}.risk.sel circle{stroke:#3B2416;stroke-width:5}
+.risk text{pointer-events:none}.risk .ic{font-size:20px;text-anchor:middle}.risk .tx{fill:#9A5B00;font:700 12px system-ui;text-anchor:middle}
+#hint{padding:6px 10px;font-size:13px;color:#6B4B3A}
+</style>
+<div id="bar" role="toolbar" aria-label="Floor plan controls">
+<button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button>
+<button id="l" aria-label="Pan left">←</button><button id="u" aria-label="Pan up">↑</button><button id="d" aria-label="Pan down">↓</button><button id="r" aria-label="Pan right">→</button>
+<button id="reset" aria-label="Reset view">Reset view</button></div>
+<svg id="map" tabindex="0" role="application" aria-label="Floor plan. Plus and minus keys zoom, arrow keys pan. Tab to rooms and markers, Enter selects."></svg>
+<div id="hint">Drag to pan, scroll or pinch to zoom. Rooms and ⚠ markers are drawn from the plan you edited; markers are user-provided, not camera-detected.</div>
+<script>
+const NS='http://www.w3.org/2000/svg',U=40,$=id=>document.getElementById(id),svg=$('map');
+const send=(type,data)=>parent.postMessage({isStreamlitMessage:true,type,...data},'*');
+send('streamlit:componentReady',{apiVersion:1});send('streamlit:setFrameHeight',{height:500});
+let plan={rooms:[],risks:[]},sel=null,k=1,tx=0,ty=0,g=null,fitted=false;
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const x in a)e.setAttribute(x,a[x]);if(p)p.appendChild(e);return e};
+function apply(){g&&g.setAttribute('transform',`translate(${tx} ${ty}) scale(${k})`)}
+function pick(type,id){sel={type,id};send('streamlit:setComponentValue',{value:{type,id,t:Date.now()},dataType:'json'})}
+function draw(){
+  svg.replaceChildren();g=el('g',{},svg);
+  const W=Math.max(1,...plan.rooms.map(r=>(r.x+r.w)*U)),H=Math.max(1,...plan.rooms.map(r=>(r.y+r.h)*U));
+  if(!fitted&&plan.rooms.length){const b=svg.getBoundingClientRect();k=Math.min(b.width/(W+40),b.height/(H+40));tx=20*k;ty=20*k;fitted=true}
+  if(!plan.rooms.length)el('text',{class:'lbl',x:30,y:50},g).textContent='No rooms yet. Add one in the panel beside the map.';
+  for(const r of plan.rooms){
+    const a=el('g',{tabindex:0,role:'button','aria-label':'Room: '+r.name+(sel&&sel.id===r.id?' (selected)':'')},g);
+    el('rect',{class:'room'+(r.flag?' flag':'')+(sel&&sel.type==='room'&&sel.id===r.id?' sel':''),x:r.x*U,y:r.y*U,width:r.w*U,height:r.h*U,rx:8},a);
+    const t=el('text',{class:'lbl',x:r.x*U+12,y:r.y*U+26},a);t.textContent=r.name;
+    if(r.flag){const f=el('text',{class:'lbl flagt',x:r.x*U+12,y:r.y*U+46},a);f.textContent='⚠ possible risk area (your note)'}
+    a.onclick=e=>{e.stopPropagation();pick('room',r.id)};a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick('room',r.id)}}}
+  for(const m of plan.risks){
+    const a=el('g',{class:'risk'+(sel&&sel.type==='risk'&&sel.id===m.id?' sel':''),tabindex:0,role:'button','aria-label':(m.source_label||'User-marked risk')+': '+m.label+(m.note?'. '+m.note:'')},g);
+    const cx=m.x*U,cy=m.y*U;el('circle',{cx,cy,r:22},a);
+    el('text',{class:'ic',x:cx,y:cy+7},a).textContent=m.icon;el('text',{class:'tx',x:cx,y:cy+38},a).textContent=m.label;
+    a.onclick=e=>{e.stopPropagation();pick('risk',m.id)};a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick('risk',m.id)}}}
+  apply()}
+function zoom(f,cx,cy){const b=svg.getBoundingClientRect();cx=cx??b.width/2;cy=cy??b.height/2;const n=Math.min(4,Math.max(.3,k*f));tx=cx-(cx-tx)*n/k;ty=cy-(cy-ty)*n/k;k=n;apply()}
+$('zin').onclick=()=>zoom(1.25);$('zout').onclick=()=>zoom(.8);$('reset').onclick=()=>{fitted=false;draw()};
+const pan=(dx,dy)=>{tx+=dx;ty+=dy;apply()};
+$('l').onclick=()=>pan(60,0);$('r').onclick=()=>pan(-60,0);$('u').onclick=()=>pan(0,60);$('d').onclick=()=>pan(0,-60);
+svg.addEventListener('wheel',e=>{e.preventDefault();const b=svg.getBoundingClientRect();zoom(e.deltaY<0?1.1:.9,e.clientX-b.left,e.clientY-b.top)},{passive:false});
+let drag=null;
+svg.addEventListener('pointerdown',e=>{if(e.target.closest('g[role=button]'))return;drag={x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);svg.classList.add('drag')});
+svg.addEventListener('pointermove',e=>{if(!drag)return;pan(e.clientX-drag.x,e.clientY-drag.y);drag={x:e.clientX,y:e.clientY}});
+svg.addEventListener('pointerup',()=>{drag=null;svg.classList.remove('drag')});
+svg.addEventListener('keydown',e=>{if(e.target!==svg)return;const m={'+':()=>zoom(1.25),'=':()=>zoom(1.25),'-':()=>zoom(.8),ArrowLeft:()=>pan(40,0),ArrowRight:()=>pan(-40,0),ArrowUp:()=>pan(0,40),ArrowDown:()=>pan(0,-40)}[e.key];if(m){e.preventDefault();m()}});
+addEventListener('message',e=>{if(e.data?.type!=='streamlit:render')return;const a=e.data.args||{};
+  const was=JSON.stringify(plan);plan=a.plan||plan;sel=a.selected||null;if(was!==JSON.stringify(plan))fitted=fitted&&plan.rooms.length>0;draw()});
+</script>

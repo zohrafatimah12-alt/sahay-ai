@@ -1,0 +1,25 @@
+# Hosted copy: CODE ONLY. The owner's sign models, candidates and teaching recordings live in the PRIVATE store, never here.
+.venv*/
+__pycache__/
+.pytest_cache/
+*.log
+.DS_Store
+.env
+.env.*
+secrets.toml
+.streamlit/secrets.toml
+*.db
+*.sqlite
+*.sqlite3
+database/
+backups/
+datasets/
+assets/samples/
+models/*.joblib
+models/promoted*.json
+models/candidates/
+models/static_candidates/
+models/report_v2.json
+models/holdout.json
+models/metrics.json
+UPLOAD_FILE_LIST.txt

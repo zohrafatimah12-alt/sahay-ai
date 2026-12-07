@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8">
+<script>
+/* Keeps ONE value in this visitor's own browser (localStorage). It never contacts any server of its own.
+   First message: report what is stored here. Later messages: store the new value, but only when one is given. */
+const send=(type,data)=>parent.postMessage({isStreamlitMessage:true,type,...data},'*');
+send('streamlit:componentReady',{apiVersion:1});send('streamlit:setFrameHeight',{height:0});
+let told=false,last=null;
+addEventListener('message',e=>{if(e.data?.type!=='streamlit:render')return;const a=e.data.args||{};const k=a.storage_key;
+  if(!told){told=true;let v=null;try{v=localStorage.getItem(k)}catch(_){}
+    send('streamlit:setComponentValue',{value:{loaded:v,t:Date.now()},dataType:'json'})}
+  if(typeof a.value==='string'&&a.value!==last){last=a.value;try{localStorage.setItem(k,a.value)}catch(_){}}
+  if(a.clear===true){try{localStorage.removeItem(k)}catch(_){}last=null}
+});
+</script>

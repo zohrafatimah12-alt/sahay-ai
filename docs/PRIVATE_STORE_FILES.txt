@@ -1,0 +1,220 @@
+datasets/my_landmarks/s01/Good Morning/8f3850e91742413c9490b4660c7db1a2.npy
+datasets/my_landmarks/s03/Alright/0ba26611f33f437791ec40e766d5a4c0.npy
+datasets/my_static/s01/Good morning/2fddb946151b4ac398a0d3d098ee63db.npy
+datasets/my_static/s01/Good morning/335320bd3ba94e099b4bc51d700f5282.npy
+datasets/my_static/s01/Good morning/814786e97bbf49e699abf616dbe2a578.npy
+datasets/my_static/s01/Good morning/ac8396b587b94b099dc4bcb9b4405656.npy
+datasets/my_static/s01/Good morning/d6509b578cd343f1a8028522a3c3f3c2.npy
+datasets/my_static/s01/Good morning/dc2190e248ca45a99399d70edbd90300.npy
+datasets/my_static/s03/Alright/1785971024284949b32b8018ba1c15f9.npy
+datasets/my_static/s03/Alright/313fb555a7cf4e9bb9642ff1f525788a.npy
+datasets/my_static/s03/Alright/34474301c0df46fe8fb58731f26e22d5.npy
+datasets/my_static/s03/Alright/7eb52e831d3e42b791cc7f0196e6ad12.npy
+datasets/my_static/s03/Alright/93f49e6ccdff438d9ed08f1689afda76.npy
+datasets/my_static/s03/Alright/a6e81ccb13fe44edba3da0c23f9d366c.npy
+datasets/samples_v2/include/Alright/032434bcf2264aba8328d144347df4bf.npy
+datasets/samples_v2/include/Alright/03ecdd64d33e4051b1380a397f4a908f.npy
+datasets/samples_v2/include/Alright/0ef3cc6a274042e2a546abc6b16b0d9a.npy
+datasets/samples_v2/include/Alright/1b1a763667294dd4b4ff6e15ead83db0.npy
+datasets/samples_v2/include/Alright/335dbdf286f24ba19442efb6d6dab26c.npy
+datasets/samples_v2/include/Alright/5230f8954e714b868cee3174725041c2.npy
+datasets/samples_v2/include/Alright/553f3219cf434e6489f1d98bbedf13ad.npy
+datasets/samples_v2/include/Alright/593f23e861f14c1f8d0cf5a73c386f06.npy
+datasets/samples_v2/include/Alright/64cb242bf2e5442eafb9f456bd093b73.npy
+datasets/samples_v2/include/Alright/72101f688d3e46bf9cc531c6f3dd2a77.npy
+datasets/samples_v2/include/Alright/8420bf1558b24d33ade482a165344bf2.npy
+datasets/samples_v2/include/Alright/90d87583fd894b37b40472c35d8f8c7a.npy
+datasets/samples_v2/include/Alright/95bcd31ce17344d79d34f47f8de12020.npy
+datasets/samples_v2/include/Alright/a2da1c041ff4454987ff91316a079aaf.npy
+datasets/samples_v2/include/Alright/a2fb396572924fcaa55917eeb14b1cc9.npy
+datasets/samples_v2/include/Alright/b73a59add12f4ceaa4f3a801c79b8966.npy
+datasets/samples_v2/include/Alright/ba56e051e27b47c0afbe46dc2c66d8b4.npy
+datasets/samples_v2/include/Alright/cf9806bec37544cc8c540dc247551710.npy
+datasets/samples_v2/include/Alright/d2d247a46f484463823c75656655acb1.npy
+datasets/samples_v2/include/Alright/e9712507af354ad1a67e852841e5e728.npy
+datasets/samples_v2/include/Alright/ef5167067de1459daf1949e739fde875.npy
+datasets/samples_v2/include/Good Morning/0202423718da4d6ca32b5bccef2ca7d3.npy
+datasets/samples_v2/include/Good Morning/170b453daa194bd8b73c248be9e3c49c.npy
+datasets/samples_v2/include/Good Morning/2214b4e3e37e42cf90ffab8015110d33.npy
+datasets/samples_v2/include/Good Morning/25311edc0ce741cdb8ec037db3777cd6.npy
+datasets/samples_v2/include/Good Morning/30ba100e555a4fa2a4eba0b9e96c79fd.npy
+datasets/samples_v2/include/Good Morning/328f192076aa46b6bb7d6d98aa8998b4.npy
+datasets/samples_v2/include/Good Morning/4b900d8d2f8444028381d0cee6667576.npy
+datasets/samples_v2/include/Good Morning/66830e6dc2b24f20996512903f3073a7.npy
+datasets/samples_v2/include/Good Morning/75507d7897674c8981f744971ba7dc32.npy
+datasets/samples_v2/include/Good Morning/7b7035b602e54dea85306a89254a8352.npy
+datasets/samples_v2/include/Good Morning/960153bcf46f4ea7ae27b2260ad57ea8.npy
+datasets/samples_v2/include/Good Morning/9daa5612c55247a0b6e3ad29424bb29f.npy
+datasets/samples_v2/include/Good Morning/9f436217561c42f592277455e2eb0ed1.npy
+datasets/samples_v2/include/Good Morning/a0f2485fb5d1479b9fe8fd56b3a61160.npy
+datasets/samples_v2/include/Good Morning/ad975aa57ee64f0785c0e0dc7ad5ae62.npy
+datasets/samples_v2/include/Good Morning/c0baa045a2c64f3ca069154bedea3731.npy
+datasets/samples_v2/include/Good Morning/cc3a5dad00cb4934842a1ec1b6acc80a.npy
+datasets/samples_v2/include/Good Morning/ce4727e9cece4732a5f8718e9166200f.npy
+datasets/samples_v2/include/Good Morning/d67d019c37294829b8f378e74fe11518.npy
+datasets/samples_v2/include/Good Morning/dae0b115b56b425b9a84f383e0d13e7d.npy
+datasets/samples_v2/include/Good Morning/dc7596199b05430c889fd45f38e8f716.npy
+datasets/samples_v2/include/Good afternoon/08b145a8e05842768c6e2ef6648e7cc4.npy
+datasets/samples_v2/include/Good afternoon/117e2c7506ee47f0a2c37077ed563c26.npy
+datasets/samples_v2/include/Good afternoon/1e875927732c497b84eeeff39a3566e8.npy
+datasets/samples_v2/include/Good afternoon/39b007f3bdae4d9db93d3f05693fefa9.npy
+datasets/samples_v2/include/Good afternoon/420a3a64f76b4cd091d7a0b4b3354f3d.npy
+datasets/samples_v2/include/Good afternoon/4372476eb2e84fed86a65d7a3386b655.npy
+datasets/samples_v2/include/Good afternoon/453964531fcc4b1aa6dd19a9935d2455.npy
+datasets/samples_v2/include/Good afternoon/57756e943c9b49dc9ae73c9997695601.npy
+datasets/samples_v2/include/Good afternoon/624bf3e64bce49e79f884b17e462f37d.npy
+datasets/samples_v2/include/Good afternoon/648d27d3abeb417e8d9d60f63b0a70b3.npy
+datasets/samples_v2/include/Good afternoon/67a6f0068e8542deb0e817eeba44abb7.npy
+datasets/samples_v2/include/Good afternoon/9889cbf5c085467d812d28e088e0490a.npy
+datasets/samples_v2/include/Good afternoon/b0c33de78c9f4d0bb9c9b51e688a57ae.npy
+datasets/samples_v2/include/Good afternoon/b3ae495e466c41c8ac3b2199d21e7873.npy
+datasets/samples_v2/include/Good afternoon/b3fb5af35a604bd7ac21639911ebf376.npy
+datasets/samples_v2/include/Good afternoon/c22828906c304a73abf491c8663eaff7.npy
+datasets/samples_v2/include/Good afternoon/c8b4c2e473574fc6adb8253342b3e83c.npy
+datasets/samples_v2/include/Good afternoon/d870ff5dbe794ad3a318df4a7db74855.npy
+datasets/samples_v2/include/Good afternoon/dd781ef3fb8a4977b70e4d3b4510b0bc.npy
+datasets/samples_v2/include/Good afternoon/ed77fb73a12a48a8a09d88dc8ebce3ad.npy
+datasets/samples_v2/include/Good afternoon/f5537c1a754540fa8ea852e0c069028d.npy
+datasets/samples_v2/include/Good afternoon/f80de402bf864fc4b4655493fb1bfd85.npy
+datasets/samples_v2/include/Good evening/0888b94065d649659740f65d46862650.npy
+datasets/samples_v2/include/Good evening/18379033dcb64dd682a0ae12440be0eb.npy
+datasets/samples_v2/include/Good evening/1d300496ee0943989ca9435e1adb7fa9.npy
+datasets/samples_v2/include/Good evening/1de74d45d2464123a0d4105b98d18693.npy
+datasets/samples_v2/include/Good evening/22ec2db7d9d041ea9b0a9dddaadd73db.npy
+datasets/samples_v2/include/Good evening/2cc3db4ec51d44daafa05843131891f5.npy
+datasets/samples_v2/include/Good evening/39d5a59f2bcb40eaae975024597783da.npy
+datasets/samples_v2/include/Good evening/4ee3a97d64d0490b9908e9d58d6b02b9.npy
+datasets/samples_v2/include/Good evening/538692546b544143888e09e211951964.npy
+datasets/samples_v2/include/Good evening/58abc8db5591494b91869d86d6aba448.npy
+datasets/samples_v2/include/Good evening/671fe2550eb047ae85e19edef8375341.npy
+datasets/samples_v2/include/Good evening/67af6d29eaf9459ba45ad72714b8f654.npy
+datasets/samples_v2/include/Good evening/69cbb25da7994c0db179c029ff1c8f1e.npy
+datasets/samples_v2/include/Good evening/77139848677c42eda0cde19326befa80.npy
+datasets/samples_v2/include/Good evening/7fa80033f88b42e0a24f2bd9c3ae0fc8.npy
+datasets/samples_v2/include/Good evening/80d30ef879474fcf95f52002b96b2563.npy
+datasets/samples_v2/include/Good evening/a981d06e4df84c5081c16008aa172150.npy
+datasets/samples_v2/include/Good evening/b10706a929164ddaad7871a91314116b.npy
+datasets/samples_v2/include/Good evening/d4037cc3a3a04888aae0eb05438246dd.npy
+datasets/samples_v2/include/Good evening/e243168bb02b44a098c9c9ab7e60a6c2.npy
+datasets/samples_v2/include/Good evening/eea9da8479154f62b5c444fd3dd839db.npy
+datasets/samples_v2/include/Good night/18163458e86c4f979d4e0a80496e6ffa.npy
+datasets/samples_v2/include/Good night/1c5f7ff23a87454abc45b9c1c1a4f093.npy
+datasets/samples_v2/include/Good night/22a3ee8df8c04a45b0148cb7fe38629e.npy
+datasets/samples_v2/include/Good night/23acd25588f54438a8d3dcb3573af061.npy
+datasets/samples_v2/include/Good night/2672aa50b10e458088ce465e789924e6.npy
+datasets/samples_v2/include/Good night/557935e175e349628e7426774b430e72.npy
+datasets/samples_v2/include/Good night/58d945c0b2b0467e9de071a0539e0237.npy
+datasets/samples_v2/include/Good night/63d0bcbda5cf4b9e87f010370f38a00f.npy
+datasets/samples_v2/include/Good night/811bc2c3b65340a78ae86398dec7032c.npy
+datasets/samples_v2/include/Good night/8656f73418a54a54bce2ec68b62d1298.npy
+datasets/samples_v2/include/Good night/8efb6da54dee4e938ba8304df5220922.npy
+datasets/samples_v2/include/Good night/9f015abbad494eca88978f2bb55411aa.npy
+datasets/samples_v2/include/Good night/a2f411fce58c41548b101cb2c9d15810.npy
+datasets/samples_v2/include/Good night/a5fb5bdd875949bcb7b036c6c8608742.npy
+datasets/samples_v2/include/Good night/ba21755f2cde4fe8a77ad6b4654474f5.npy
+datasets/samples_v2/include/Good night/c3042f4d585040c38aa4f72479961699.npy
+datasets/samples_v2/include/Good night/c3c198d4a0a04ca5888a0fc3add570b5.npy
+datasets/samples_v2/include/Good night/cc850400c8bb4638b1837ecb3dc9898a.npy
+datasets/samples_v2/include/Good night/d5b65dad85d0466192197f0c322e4bc7.npy
+datasets/samples_v2/include/Good night/dbc6b14c9efc4ce19228130341ee59f1.npy
+datasets/samples_v2/include/Good night/fc531bc0f5aa4c62bc3641d4158f5e6f.npy
+datasets/samples_v2/include/Hello/0b74f4da3ec44bb3ae9b596ccdf3fc56.npy
+datasets/samples_v2/include/Hello/12f2263c40624f9bb12dd8df41719da4.npy
+datasets/samples_v2/include/Hello/1b30ef8dc9dd486b9e301d69f8e6367b.npy
+datasets/samples_v2/include/Hello/214971ec75174f39a3532ed62550b515.npy
+datasets/samples_v2/include/Hello/28470a36791545649ae8d177f95f02a5.npy
+datasets/samples_v2/include/Hello/2f769354bfff4f36a7e0232468d0cb3e.npy
+datasets/samples_v2/include/Hello/3e19431e1c824a198b4967bda74fce50.npy
+datasets/samples_v2/include/Hello/5488ab70e9e34b8b8c864e5db6a9fb37.npy
+datasets/samples_v2/include/Hello/65b43797df694cf19f78f976cb561a66.npy
+datasets/samples_v2/include/Hello/66c5c7f80f6844149798d47c9c5be57f.npy
+datasets/samples_v2/include/Hello/7d2ee9f70c68499a832e446bbcabfd17.npy
+datasets/samples_v2/include/Hello/80dc331758c94c22b2f06d9e31b04534.npy
+datasets/samples_v2/include/Hello/84430b04ad7c420bb5f0d2dc6d813886.npy
+datasets/samples_v2/include/Hello/8a27f16945c7449fae17890f439fd110.npy
+datasets/samples_v2/include/Hello/b0632ffac3bd47e487117ec269deb423.npy
+datasets/samples_v2/include/Hello/dc7ceb5510ed403987544686d26a9a0c.npy
+datasets/samples_v2/include/Hello/dcfb668051df4de9b8477e4cfa8f1c08.npy
+datasets/samples_v2/include/Hello/e4d435ab5379418a894bdaffa061ff46.npy
+datasets/samples_v2/include/Hello/e772d541fdb848ec9e8fdfc3acddb6f7.npy
+datasets/samples_v2/include/Hello/ed9a0fa0a55440d388527ae239494591.npy
+datasets/samples_v2/include/Hello/fc1cdad7d23b4c6e86bf680bd70274b1.npy
+datasets/samples_v2/include/How are you/031c03c98ce24d1e99cf0c530a7c6a82.npy
+datasets/samples_v2/include/How are you/193922ba791c45419d6505bb3d49015e.npy
+datasets/samples_v2/include/How are you/22e12bf4087a4bc884593514d9958f54.npy
+datasets/samples_v2/include/How are you/2a8571d3760646fbbc83f6bcc707cf40.npy
+datasets/samples_v2/include/How are you/4473e2c74aff45448cd454259e68420a.npy
+datasets/samples_v2/include/How are you/54f0edf5a12042a2aac0829f0cfdf9f2.npy
+datasets/samples_v2/include/How are you/5d847df98f3a4e7b8bc268639f9d377e.npy
+datasets/samples_v2/include/How are you/5e9c636cfd124817894c4455eb10f50a.npy
+datasets/samples_v2/include/How are you/6358b708305a480bafd6201b67dd2724.npy
+datasets/samples_v2/include/How are you/69c1eb2cc9354cbfac029db01250d755.npy
+datasets/samples_v2/include/How are you/709a65b4495c4718afb43b073ddd2869.npy
+datasets/samples_v2/include/How are you/776e8a640efb419cb4f9d56d7fc9e0b7.npy
+datasets/samples_v2/include/How are you/787e1db77c904c0ba6a66feab5166e73.npy
+datasets/samples_v2/include/How are you/793f5a6aac3844ee8ded4bfdfc8631aa.npy
+datasets/samples_v2/include/How are you/905bc31c1f0247ed8583c4b78411a53e.npy
+datasets/samples_v2/include/How are you/ab26200563f145acbb02ae845228a7d8.npy
+datasets/samples_v2/include/How are you/e3c3fa4340ea4a318f1f29f96d626f1e.npy
+datasets/samples_v2/include/How are you/e4e5fe428d224142bf421efa8cfa4fb8.npy
+datasets/samples_v2/include/How are you/e93b5b9f7c664228a0a3b66555a1352b.npy
+datasets/samples_v2/include/How are you/ec4465872b174f26a19b7785fcbd78f1.npy
+datasets/samples_v2/include/How are you/ec76f0e45a30498b835c15dcda71aa11.npy
+datasets/samples_v2/include/Pleased/0d6ef06d12444079b3d09289e78cc0cb.npy
+datasets/samples_v2/include/Pleased/24a8ac2c3d054550916ce9c6b1ae6463.npy
+datasets/samples_v2/include/Pleased/268b3ce07c4d43748b0cbfaf5fcb43cf.npy
+datasets/samples_v2/include/Pleased/304a9a96425f4573a8fde0b5800615ff.npy
+datasets/samples_v2/include/Pleased/41c423bebe2b4ea3a2edc63f028a5bf6.npy
+datasets/samples_v2/include/Pleased/41d3a514db2b45cea6c0e45ae98fb7f8.npy
+datasets/samples_v2/include/Pleased/4b7211c1fc054216ae16c79b4eef122d.npy
+datasets/samples_v2/include/Pleased/506b2644b6a04bfc9565157cc4446494.npy
+datasets/samples_v2/include/Pleased/532cf083fb1b4852a9e2070e92f2cc7f.npy
+datasets/samples_v2/include/Pleased/5bc38b67884d42ea831243126b27f0bd.npy
+datasets/samples_v2/include/Pleased/5eb15f5fe643423c83e01ec2d1c5b805.npy
+datasets/samples_v2/include/Pleased/655518ae302d428d820cbc53faa1a299.npy
+datasets/samples_v2/include/Pleased/7118b1c854ab48a1b2b8706bb5c0d543.npy
+datasets/samples_v2/include/Pleased/7613726b741842de952da6e53bc6ae25.npy
+datasets/samples_v2/include/Pleased/97fe35c40cee4b039d6f06f82bac93f5.npy
+datasets/samples_v2/include/Pleased/b124a75f5f8e4d979abf3aba5e5fceeb.npy
+datasets/samples_v2/include/Pleased/d046f8296bab4b73b5e9cd4bb9dedb9a.npy
+datasets/samples_v2/include/Pleased/d10cbb325064417da62aa693566e1878.npy
+datasets/samples_v2/include/Pleased/d693a414729045a09c696ec2009b81d3.npy
+datasets/samples_v2/include/Pleased/d81a3ccf89744cb1bf23d641df0d6cea.npy
+datasets/samples_v2/include/Pleased/e43e4ff053f84b95b8f346b1798cf7d9.npy
+datasets/samples_v2/include/Thank you/027f3776e879494183740dff5e6045f9.npy
+datasets/samples_v2/include/Thank you/105481914aba4393b35ecab8111c5483.npy
+datasets/samples_v2/include/Thank you/1453c3324d444becb19129b84cd578be.npy
+datasets/samples_v2/include/Thank you/16c5f8ef0fe5442ca45d0a0e32afdab1.npy
+datasets/samples_v2/include/Thank you/2a8c93045c1045a08a65e67b3dd257b6.npy
+datasets/samples_v2/include/Thank you/38030174afc544b39112ba7e07781e27.npy
+datasets/samples_v2/include/Thank you/3fb348a915304b91ae461ea502efc658.npy
+datasets/samples_v2/include/Thank you/4405994c90e748b29964c8bd6dcd0f00.npy
+datasets/samples_v2/include/Thank you/47cf736407ae46e099372fb9ef46f47c.npy
+datasets/samples_v2/include/Thank you/556f0c3471a44be4b2c5d12cdfa7d5c8.npy
+datasets/samples_v2/include/Thank you/6c3b9fd76a4b44acbafc99496651c6ec.npy
+datasets/samples_v2/include/Thank you/78ae61f01c68474f8aebca3f44a143ad.npy
+datasets/samples_v2/include/Thank you/8180d399faec471da5a38643485999b8.npy
+datasets/samples_v2/include/Thank you/8d15cf2e876349b783bb0f46c9e9f047.npy
+datasets/samples_v2/include/Thank you/9a38b1371d4b4557a6b76dcbf2d8c36f.npy
+datasets/samples_v2/include/Thank you/b2347faa519949be9bc933df7c021183.npy
+datasets/samples_v2/include/Thank you/b4bb5901cc0d4fdca3bae41c0bc08844.npy
+datasets/samples_v2/include/Thank you/f355302a0d394ff09f4e9126f29823a3.npy
+datasets/samples_v2/include/Thank you/f660e458c3ac4865b89a029bba0c6e61.npy
+datasets/samples_v2/include/Thank you/fd091d049e7048798499221f8d522e33.npy
+datasets/samples_v2/include/Thank you/fdfafa39ce8e47778c52aabb8f89bd23.npy
+datasets/samples_v2/user/Alright/d81f2085938c4d3ba78bb3b2f33c7e1b.npy
+datasets/samples_v2/user/Good Morning/1eb2be2ec05344e38732cc71a450e23a.npy
+models/candidates/candidate-20261206-090113.joblib
+models/candidates/candidate-20261206-090113.json
+models/candidates/candidate-20261206-103231.joblib
+models/candidates/candidate-20261206-103231.json
+models/holdout.json
+models/metrics.json
+models/promoted.json
+models/promoted_static.json
+models/report_v2.json
+models/sign_classifier.joblib
+models/sign_classifier_v2.joblib
+models/static_candidates/static-20261206-100906.joblib
+models/static_candidates/static-20261206-100906.json
+models/static_classifier.joblib

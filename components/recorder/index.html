@@ -1,0 +1,154 @@
+<!doctype html><meta charset="utf-8">
+<style>body{margin:0;background:#FFF8EE;color:#3B2416;font:16px system-ui;text-align:center}
+#view{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:16/9}
+#guide{position:absolute;left:0;right:0;top:73%;border-top:2px dashed #B8481F;pointer-events:none}
+#guide span{color:#fff;display:inline-block;margin-top:4px;padding:2px 8px;border-radius:6px;background:#3B2416cc;font-size:13px}
+#guide[hidden]{display:none}
+video,canvas{width:100%;height:100%;border-radius:12px;background:#000;transform:scaleX(-1)}
+canvas{position:absolute;left:0;top:0;background:none;pointer-events:none}
+#cams{margin:8px 0 0;font:14px system-ui;max-width:520px}select{font:14px system-ui;max-width:100%;padding:4px;background:#FFF8EE;color:#3B2416;border:1px solid #B8481F;border-radius:6px}
+#live{margin:8px auto 0;max-width:520px;padding:8px 10px;border-radius:8px;font-weight:600;border:2px solid #B8481F}
+#live.ok{background:#E3F1E4;border-color:#2E7D4F}#live.bad{background:#FBE4DE;border-color:#B3261E}
+#info{font-size:12px;opacity:.8;margin-top:4px}
+button{font:600 16px system-ui;margin:10px 6px;padding:12px 22px;border-radius:10px;border:1px solid #B8481F;background:#B8481F;color:#FFFFFF;cursor:pointer}
+button:focus-visible{outline:3px solid #3B2416}button:disabled{opacity:.5}</style>
+<div id="view"><video autoplay playsinline muted aria-label="Camera preview"></video>
+<canvas id="ov"></canvas><div id="guide" hidden><span>Start with wrists here, then raise them to sign</span></div></div>
+<div id="cams" hidden><label>Camera <select id="cam"></select></label><div id="info"></div></div>
+<div id="live" hidden></div>
+<button id="start">Start camera</button><button id="stop" disabled>Stop camera</button><button id="rec" disabled>Record sign (3.5 s)</button>
+<div id="msg" role="status">Camera is off. Recorded frames go to the SAHAY AI server running this page and are not saved.</div>
+<script>
+const $=id=>document.getElementById(id);
+const v=document.querySelector('video'),ov=$('ov'),msg=$('msg'),rec=$('rec'),start=$('start'),guide=$('guide'),stop=$('stop'),live=$('live'),cam=$('cam'),cams=$('cams'),info=$('info');
+const send=(type,data)=>parent.postMessage({isStreamlitMessage:true,type,...data},'*');
+send('streamlit:componentReady',{apiVersion:1});send('streamlit:setFrameHeight',{height:560});
+let stream=null,starting=false,attempt=0,recording=false,need=2,fb=null,pending=null,pendTimer=null,steady=0,lastWrists=null,badSince=0,phase='idle',cameraInfo=null;
+const STEADY_NEEDED=5,   // consecutive checks (about 2-3 s) with the needed hands fully in view and still
+      CAPTURE_W=960,CAPTURE_Q=0.85,PREVIEW_W=640,PREVIEW_Q=0.7,  // measured: smaller/softer stills lose hands the detector finds in the source
+      CAPTURE_MS=3500;  // training clips run 2-3.4 s; resting time before and after no longer matters to the features
+const HELP={
+  NotAllowedError:'Permission is blocked. Allow the camera for this site (icon in the address bar) and in your system privacy settings.',
+  NotFoundError:'No camera was found. Check that it is connected, enabled and not covered by a camera key or shutter.',
+  NotReadableError:'The camera could not be opened. Another app or tab may be using it, or the system has disabled it.',
+  OverconstrainedError:'The camera does not support the requested video size.',
+  SecurityError:'The browser only allows the camera on localhost or https.'};
+const others=window.BroadcastChannel?new BroadcastChannel('sahay-camera'):null;
+function status(text,kind){live.hidden=!text;live.textContent=text||'';live.className=kind||''}
+function release(note){
+  attempt++;starting=false;recording=false;clearTimeout(pendTimer);pending=null;
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  v.srcObject=null;guide.hidden=true;rec.disabled=true;stop.disabled=true;start.disabled=false;cams.hidden=true;
+  ov.getContext('2d').clearRect(0,0,ov.width,ov.height);status('');steady=0;
+  if(note)msg.textContent=note}
+if(others)others.onmessage=()=>{if(stream||starting)release('Camera stopped here because another camera panel started it.')};
+addEventListener('pagehide',()=>release());
+async function open(){
+  if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(new Error('this page cannot access cameras'),{name:'SecurityError'});
+  const want=localStorage.getItem('sahay-camera-id');
+  const dev=want?{deviceId:{exact:want}}:{};
+  try{return await navigator.mediaDevices.getUserMedia({video:{...dev,width:{ideal:1280},height:{ideal:720}}})}
+  catch(e){
+    if(e.name!=='NotReadableError'&&e.name!=='OverconstrainedError'&&!(e.name==='NotFoundError'&&want))throw e;
+    console.warn('Retrying without a preferred size or camera after',e.name,e.message);
+    localStorage.removeItem('sahay-camera-id');
+    return await navigator.mediaDevices.getUserMedia({video:true})}}
+async function describe(){
+  const t=stream.getVideoTracks()[0],st=t.getSettings();
+  cameraInfo={label:t.label||'unknown camera',width:st.width,height:st.height,fps:st.frameRate?Math.round(st.frameRate):null};
+  info.textContent='Using: '+cameraInfo.label+' · '+(st.width||'?')+'x'+(st.height||'?')+(cameraInfo.fps?' @ '+cameraInfo.fps+' fps':'');
+  try{const list=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+    cam.innerHTML='';list.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Camera '+(i+1));
+      if(d.deviceId===st.deviceId)o.selected=true;cam.appendChild(o)});
+    cam.disabled=list.length<2}catch{}
+  cams.hidden=false}
+cam.onchange=()=>{localStorage.setItem('sahay-camera-id',cam.value);release();start.onclick()};
+start.onclick=async()=>{
+  if(starting||stream)return;
+  starting=true;start.disabled=true;stop.disabled=false;const mine=++attempt;
+  others?.postMessage('start');msg.textContent='Opening camera…';
+  try{
+    const s=await open();
+    if(mine!==attempt){s.getTracks().forEach(t=>t.stop());return}
+    stream=s;starting=false;v.srcObject=s;v.play().catch(e=>console.warn('video.play blocked',e.name));rec.disabled=true;guide.hidden=false;fb=null;steady=0;
+    s.getVideoTracks()[0].onended=()=>release('The camera was disconnected or taken away by the system.');
+    await describe();
+    msg.textContent='Camera on. Hold your hands still where they will start; Record unlocks when they are steady.';
+    status('Looking for your hands…','bad');pump()}
+  catch(e){
+    if(mine!==attempt)return;
+    console.error('Camera start failed:',e.name,e.message);
+    let found='';
+    try{found=' Cameras the browser can see: '+(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput').length+'.'}catch{}
+    release('Camera error '+e.name+': '+e.message+'. '+(HELP[e.name]||'')+found)}};
+stop.onclick=()=>release('Camera is off.');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function still(width,quality){
+  const c=document.createElement('canvas');c.width=width;c.height=Math.round(width*v.videoHeight/v.videoWidth);
+  c.getContext('2d').drawImage(v,0,0,c.width,c.height);return c.toDataURL('image/jpeg',quality)}
+// --- live check: one still at a time goes to the server, which answers through the next render ---
+function pump(){
+  if(!stream||pending)return;
+  if(!v.videoWidth)return void setTimeout(pump,200);
+  const seq=Date.now()+'-'+Math.random().toString(36).slice(2,6);
+  pending=seq;
+  send('streamlit:setComponentValue',{value:{kind:'preview',seq,frame:still(PREVIEW_W,PREVIEW_Q)},dataType:'json'});
+  pendTimer=setTimeout(()=>{if(pending===seq){pending=null;status('Waiting for the server (it may still be analysing your recording)…','bad');pump()}},30000)}
+function draw(hands){
+  ov.width=v.clientWidth;ov.height=v.clientHeight;const g=ov.getContext('2d');g.clearRect(0,0,ov.width,ov.height);
+  const B=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+  hands.forEach((h,i)=>{g.strokeStyle=g.fillStyle=h.inside?['#6fcf8a','#7ab8ff'][i%2]:'#ff8a78';g.lineWidth=4;
+    const P=h.points.map(p=>[p[0]*ov.width,p[1]*ov.height]);
+    B.forEach(([a,b])=>{g.beginPath();g.moveTo(...P[a]);g.lineTo(...P[b]);g.stroke()});
+    P.forEach(p=>{g.beginPath();g.arc(p[0],p[1],4,0,7);g.fill()})})}
+function judge(f){
+  const n=f.hands.length,edge=f.hands.some(h=>!h.inside);
+  let still=true;const wr=f.hands.map(h=>h.points[0]);
+  if(lastWrists&&lastWrists.length===wr.length)still=wr.every((w,i)=>Math.hypot(w[0]-lastWrists[i][0],w[1]-lastWrists[i][1])<0.06);
+  lastWrists=wr;
+  let problem=null;
+  if(n===0)problem=(f.dark?'Improve the lighting: face a window or lamp. ':'')+(f.soft?'The picture is blurred: clean the lens and add light. ':'')+'Move your hand into the picture.';
+  else if(n<need)problem='Only '+n+' hand found. Move back so both hands are in the picture.';
+  else if(edge)problem='A hand is cut off by the edge of the picture (drawn in red). Move it inward or move back.';
+  else if(f.hands.some(h=>h.issue==='far'))problem='Your hand is small in the picture. Move closer to the camera.';
+  else if(f.hands.some(h=>h.issue==='close'))problem='Your hand is too close to the camera. Move back a little.';
+  else if(f.dark)problem='The picture is dark: face a window or lamp.';
+  return {ok:!problem,problem,still,n}}
+function onFeedback(f){
+  pending=null;clearTimeout(pendTimer);fb=f;draw(f.hands);
+  const j=judge(f);
+  if(recording){
+    if(phase==='countdown'){  // the hands must stay in view until the sign starts
+      if(!j.ok){badSince=badSince||Date.now();status(j.problem+' Recording cancels if this continues.','bad')}
+      else{badSince=0;status('Hands steady. Hold them there…','ok')}}
+    else if(j.n===0)status('HANDS LEFT THE PICTURE. Bring them back into view.','bad');
+    else status('Signing… '+j.n+' hand(s) seen','ok')}
+  else{
+    steady=(j.ok&&j.still)?steady+1:0;
+    const ready=steady>=STEADY_NEEDED;rec.disabled=!ready||!stream;
+    if(ready)status((need===2?'Both hands':'Your hand')+' found and steady. Press Record.','ok');
+    else if(j.ok)status('Hands found ('+steady+'/'+STEADY_NEEDED+'). Hold still…','bad');
+    else status(j.problem,'bad')}
+  lastCheck=Date.now();setTimeout(pump,recording?350:150)}
+let lastCheck=0;
+addEventListener('message',e=>{
+  if(e.data?.type!=='streamlit:render')return;
+  const a=e.data.args||{};need=a.need||2;
+  if(a.feedback&&a.feedback.seq===pending)onFeedback(a.feedback)});
+rec.onclick=async()=>{
+  rec.disabled=true;const mine=attempt;recording=true;phase='countdown';badSince=0;
+  for(let i=3;i>0;i--){
+    msg.textContent='Hands resting, in view. Starting in '+i+'…';
+    for(let t=0;t<9;t++){await wait(100);if(mine!==attempt)return
+      if(badSince&&Date.now()-badSince>1200){
+        recording=false;phase='idle';steady=0;status('Recording cancelled: your hands left the picture or were lost.','bad');
+        msg.textContent='Hold both hands steady in view until Record unlocks, then press it again.';return}}}
+  phase='capture';
+  const c=document.createElement('canvas'),ratio=v.videoHeight/v.videoWidth;c.width=Math.min(CAPTURE_W,v.videoWidth);c.height=Math.round(c.width*ratio);
+  const g=c.getContext('2d'),frames=[];
+  msg.textContent='SIGN NOW: raise your hands, sign, lower them';const began=performance.now();
+  for(let i=0;i<32;i++){if(mine!==attempt){msg.textContent='Recording cancelled: camera stopped.';return}g.drawImage(v,0,0,c.width,c.height);frames.push(c.toDataURL('image/jpeg',CAPTURE_Q));
+    if(i<31)await wait(Math.max(0,began+(i+1)*CAPTURE_MS/31-performance.now()))}  // clock based, so encoding time does not add up
+  recording=false;phase='idle';steady=0;pending=null;clearTimeout(pendTimer);msg.textContent='Sent for recognition.';status('Recording sent. Hold still to record again.','bad');
+  send('streamlit:setComponentValue',{value:{kind:'clip',id:Date.now(),frames,ms:performance.now()-began,camera:{...cameraInfo,sent:c.width+'x'+c.height}},dataType:'json'});setTimeout(pump,1500)};
+</script>

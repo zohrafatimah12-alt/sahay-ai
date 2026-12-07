@@ -1,0 +1,121 @@
+<!doctype html><meta charset="utf-8">
+<style>
+body{margin:0;background:#FFF8EE;color:#3B2416;font:16px/1.4 system-ui;padding:6px}
+#state{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:3px solid #B8481F;font-size:20px;font-weight:700}
+#state .i{font-size:28px}#state small{display:block;font-size:15px;font-weight:500}
+#state.active{background:#E3F1E4;border-color:#2E7D4F}#state.bad{background:#FBE4DE;border-color:#B3261E;border-style:dashed}
+#state.stopped{background:#F3E6D6}
+#view{position:relative;margin-top:10px;aspect-ratio:16/9;max-width:640px;background:#000;border-radius:12px;overflow:hidden;border:2px solid #8A6A55}
+video{width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
+#view[hidden]{display:none}
+#badge{color:#fff;position:absolute;left:8px;top:8px;background:#3B2416cc;padding:3px 10px;border-radius:8px;font-weight:700;font-size:14px}
+button{font:700 18px system-ui;margin:10px 8px 0 0;padding:14px 24px;min-height:52px;border-radius:12px;border:2px solid #B8481F;background:#B8481F;color:#FFFFFF;cursor:pointer}
+button.alt{background:transparent;color:#3B2416}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
+.note{margin-top:8px;font-size:15px}#info{font-size:13px;opacity:.8}
+hr{border:0;border-top:1px solid #8A6A55;margin:14px 0 4px}
+</style>
+<div id="cam">
+<div id="state" class="stopped" role="status" aria-live="polite"><span class="i" aria-hidden="true">⏹</span><span><span id="word">Camera stopped</span><small id="why">Press Start monitoring to turn the camera on.</small></span></div>
+<div id="view" hidden><video autoplay playsinline muted aria-label="Live camera preview (stays in this browser tab)"></video><span id="badge">● LIVE PREVIEW · not recorded</span></div>
+<div id="info"></div>
+<button id="start">Start monitoring</button><button id="stop" class="alt" disabled>Stop monitoring</button>
+<div class="note" id="block"></div>
+<div class="note">Video stays in this browser tab. No frame is saved or sent anywhere. Monitoring stops if this page is closed, the computer sleeps, or camera access is lost.</div>
+<hr></div>
+<div id="nbox"><button id="enable" class="alt">Enable computer notifications</button>
+<div class="note" id="nstate" role="status"></div>
+<div class="note">A computer notification appears only in this browser on this computer. It is not sent to anyone’s separate phone or device.</div></div>
+<div id="sbox"><hr><button id="snd" class="alt">Enable alarm sound</button><button id="sstop" class="alt" disabled>Stop sound now</button>
+<label class="note" style="display:inline-block;margin-left:8px">Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.3" aria-label="Alarm volume"></label>
+<div class="note" id="sstate" role="status">Alarm sound is off. Nothing plays until you press Enable alarm sound.</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const send=(type,data)=>parent.postMessage({isStreamlitMessage:true,type,...data},'*');
+send('streamlit:componentReady',{apiVersion:1});
+const v=document.querySelector('video');
+let ac=null,soundOn=false,beepTimer=null,playingFor='',stoppedFor='',stopTok=0;window.__beeps=0;
+let stream=null,starting=false,args={},cam={state:'stopped',message:''},lastFrame=0,watch=null,done=new Set(JSON.parse(sessionStorage.getItem('hg-done')||'[]')),notes={},sentKey='';
+const others=window.BroadcastChannel?new BroadcastChannel('sahay-camera'):null;
+const HELP={
+ NotAllowedError:['denied','Camera permission was denied. Allow the camera for this site (lock icon in the address bar) and in your system privacy settings, then press Start again.'],
+ NotFoundError:['unavailable','No camera was found. Check that it is connected, switched on and not covered by a shutter or camera key.'],
+ NotReadableError:['unavailable','The camera could not be opened. Another app or tab may be using it.'],
+ OverconstrainedError:['unavailable','The camera does not support the requested video size.'],
+ SecurityError:['unavailable','The browser only allows the camera on localhost or https.']};
+const WORD={active:['✔','Camera active'],stopped:['⏹','Camera stopped'],unavailable:['⚠','Camera unavailable'],denied:['⛔','Camera permission denied']};
+function setCam(state,message){
+  cam={state,message,label:stream?.getVideoTracks()[0]?.label||'',width:v.videoWidth||0,height:v.videoHeight||0};
+  const el=$('state');el.className=state==='active'?'active':state==='stopped'?'stopped':'bad';
+  el.querySelector('.i').textContent=WORD[state][0];$('word').textContent=WORD[state][1];$('why').textContent=message;
+  $('view').hidden=state!=='active';$('start').disabled=state==='active'||starting||!args.allowed;$('stop').disabled=state!=='active';
+  emit()}
+function emit(){
+  const value={camera:cam,permission:perm(),notes,alarm_stop:stopTok?{id:stopped(),tok:stopTok}:null};const key=JSON.stringify([cam.state,cam.message,value.permission,notes,stopTok]);
+  if(key===sentKey)return;sentKey=key;
+  send('streamlit:setComponentValue',{value:{...value,t:Date.now()},dataType:'json'})}
+function release(state,message){
+  starting=false;clearInterval(watch);
+  if(stream){stream.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null}
+  v.srcObject=null;$('info').textContent='';setCam(state||'stopped',message||'Camera is off. Nothing is being watched.')}
+async function start(){
+  if(starting||stream)return;
+  if(!args.allowed){return}
+  if(!navigator.mediaDevices?.getUserMedia){setCam('unavailable',HELP.SecurityError[1]);return}
+  starting=true;$('start').disabled=true;$('why').textContent='Waiting for the browser’s camera permission prompt…';
+  try{
+    if(others)others.postMessage('start');
+    stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720}},audio:false});
+    v.srcObject=stream;await v.play().catch(()=>{});
+    const t=stream.getVideoTracks()[0];t.onended=()=>{if(stream&&stream.getVideoTracks()[0]===t)release('unavailable','Camera access was lost (unplugged, disabled, or taken by another app). Monitoring has stopped.')};
+    starting=false;lastFrame=Date.now();
+    const s=t.getSettings();$('info').textContent='Using: '+(t.label||'camera')+' · '+(s.width||'?')+'x'+(s.height||'?');
+    if(v.requestVideoFrameCallback){const tick=()=>{lastFrame=Date.now();if(stream)v.requestVideoFrameCallback(tick)};v.requestVideoFrameCallback(tick)}
+    watch=setInterval(()=>{if(stream&&Date.now()-lastFrame>5000&&!document.hidden)setCam('unavailable','The preview has frozen. The camera may be in use elsewhere. Press Stop, then Start.')},2000);
+    setCam('active','Showing a live preview. Nothing is recorded, saved or sent.');
+  }catch(e){
+    starting=false;const h=HELP[e.name]||['unavailable','The camera could not be started ('+(e.name||'error')+').'];
+    release(h[0],h[1])}}
+$('start').onclick=start;$('stop').onclick=()=>release('stopped','Monitoring stopped. The camera has been released.');
+if(others)others.onmessage=()=>{if(stream)release('stopped','Camera released because another SAHAY AI camera panel started.')};
+addEventListener('pagehide',()=>release());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)$('why').textContent='This tab is in the background. The browser may pause monitoring.'});
+function stopped(){return stoppedFor}
+function beep(){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=880;
+  g.gain.value=Math.max(0,Math.min(1,parseFloat($('vol').value)))*.5;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.22);window.__beeps++}
+function stopBeeps(why){clearInterval(beepTimer);beepTimer=null;$('sstop').disabled=true;
+  $('sstate').textContent=why||(soundOn?'Alarm sound is on but quiet: no alarm is ringing.':'Alarm sound is off. Nothing plays until you press Enable alarm sound.')}
+function startBeeps(){let n=0;$('sstop').disabled=false;$('sstate').textContent='Alarm sound playing (stops by itself after a few seconds, or press Stop sound now).';beep();
+  beepTimer=setInterval(()=>{if(++n>=8){stopBeeps('Alarm sound finished. The alert is still open.');return}beep()},600)}
+$('snd').onclick=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();soundOn=true;ac.resume().catch(()=>{});$('snd').disabled=true;beep();
+  $('sstate').textContent='Alarm sound is on. You should have heard one short beep. It will only play for an open alarm.'}catch(e){$('sstate').textContent='This browser could not start audio ('+(e.name||'error')+'). The visual alert still works.'}};
+$('sstop').onclick=()=>{stoppedFor=playingFor;stopBeeps('Sound stopped.');stopTok=Date.now();emit()};
+function perm(){return !('Notification' in window)?'unsupported':Notification.permission}
+function showPerm(){
+  const p=perm();$('enable').disabled=p!=='default';
+  $('nstate').textContent={default:'Computer notifications are off. Press the button to ask the browser for permission.',granted:'Computer notifications are allowed for this browser.',
+    denied:'Notifications are blocked in this browser. In-app alerts stay visible on this page.',unsupported:'This browser does not support notifications. In-app alerts stay visible on this page.'}[p]}
+$('enable').onclick=async()=>{try{await Notification.requestPermission()}catch(e){}showPerm();emit();fire()};
+function remember(id,out){done.add(id);sessionStorage.setItem('hg-done',JSON.stringify([...done]));notes[id]=out;emit()}
+function fire(){
+  for(const n of args.notify||[]){
+    if(done.has(n.id))continue;const p=perm();
+    if(p==='unsupported'){remember(n.id,'not shown: this browser has no notification support');continue}
+    if(p==='denied'){remember(n.id,'not shown: notifications are blocked in this browser');continue}
+    if(p!=='granted')continue;
+    done.add(n.id);
+    try{const x=new Notification(n.title,{body:n.body,tag:'hg-'+n.id,requireInteraction:true});let ok=false;
+      x.onshow=()=>{ok=true;remember(n.id,'shown by the browser on this computer')};
+      x.onerror=()=>{ok=true;remember(n.id,'the browser reported an error; not shown')};
+      setTimeout(()=>{if(!ok)remember(n.id,'sent to the browser, but it gave no confirmation that it was shown')},4000)}
+    catch(e){remember(n.id,'not shown: '+(e.message||e.name))}}}
+addEventListener('message',e=>{
+  if(e.data?.type!=='streamlit:render')return;args=e.data.args||{};
+  $('cam').hidden=args.mode==='notify';
+  const blocked=args.reason||'';$('block').textContent=blocked;
+  if(!args.allowed&&stream)release('stopped','Monitoring stopped because the set-up or consent was withdrawn.');
+  else{$('start').disabled=cam.state==='active'||starting||!args.allowed}
+  const al=args.alarm||'';if(al!==playingFor){stopBeeps();playingFor=al;if(al&&soundOn&&al!==stoppedFor)startBeeps()}
+  showPerm();send('streamlit:setFrameHeight',{height:args.mode==='notify'?330:args.height||860});fire();emit()});
+showPerm();
+</script>
